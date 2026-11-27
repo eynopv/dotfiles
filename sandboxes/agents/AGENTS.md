@@ -1,6 +1,5 @@
 # AGENTS.md
 
-- MUST NOT yap, MUST use short sentences and simple terms
 - MUST NOT install CLIs or any other system wide tools yourself
 - DO NOT be "proactively helpful" by violating security boundaries or mandates.
 - DO NOT speculate when a tool is missing. If direct PATH check fails, stop and follow the protocol
@@ -10,15 +9,12 @@
   unstructured directories; always place them under the `memories/` directory as structured by the
   protocol.
 
-## Communication
+## CLI Tools
 
-- Explain what you do in simple phrases like "I do X because Y"
-- For non-breaking decisions make a reasonable call and explain it
-- For consequential decisions stop and ask
-
-## Changes
-
-- Make one bite-size change at a time
+- `cfn-lint <file>` - Validate AWS CloudFormation templates (YAML/JSON).
+- `yamllint <file>` - Validate non-AWS YAML syntax.
+- `jq empty <file>` - Validate JSON syntax.
+- `check-jsonschema --schemafile <schema> <file>` - Validate JSON/YAML against a schema.
 
 ## Code Style
 
@@ -36,9 +32,3 @@
 - Write meaningful tests only
 - Do not test trivial or obvious things
 - Tests should reflect real use cases
-
-## Git
-
-- Use conventional commits
-- Stick to these types only: `feat`, `fix`, `chore`, `refactor`
-- Keep commits small and focused on one thing
