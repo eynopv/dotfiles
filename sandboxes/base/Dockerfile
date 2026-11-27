@@ -17,6 +17,8 @@ RUN apt update && apt install -y \
   zip \
   unzip \
   jq \
+  python3 \
+  pipx \
   libvips-dev \
   && rm -rf /var/lib/apt/lists/*
   
@@ -28,6 +30,7 @@ RUN useradd -m -s /bin/bash -u "$USER_ID" -g "$GROUP_ID" coder && passwd -d code
 USER coder
 WORKDIR /home/coder
 ENV HOME="/home/coder"
+ENV PATH="$HOME/.local/bin:$PATH"
 
 # Install nvm and node
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
@@ -52,6 +55,11 @@ RUN ARCH=$(dpkg --print-architecture) && \
     curl -L "https://go.dev/dl/go$GO_VERSION.linux-$ARCH.tar.gz" | tar -xz -C "$HOME"
 ENV PATH="$GOROOT/bin:$GOPATH/bin:$PATH"
 RUN go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0
+
+# Install pipx tools
+RUN pipx install cfn-lint \
+    && pipx install yamllint \
+    && pipx install check-jsonschema
 
 # Create work directory
 RUN mkdir "$HOME/workspace"
