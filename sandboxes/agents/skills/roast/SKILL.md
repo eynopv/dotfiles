@@ -9,9 +9,9 @@ description:
 ## Review Instructions
 
 - Review the code critically in the context of stated goals, constraints, runtime, and language standards.
-- **MUST** treat comments as potential code smells. Code should be self-documenting. 
-- **MUST** flag redundant, over-verbose, conversational, or historical diary-style comments that explain *what* or *how* instead of a non-obvious *why*.
-- **MUST NOT** accept "migration/port parity" or "temporary translation" as an excuse for compromised security, unmanageable structure, or fragile runtime logic.
+- **MUST** enforce simplicity and flag over-engineered solutions. Developers MUST NOT introduce unnecessary abstractions, premature generalizations, redundant helper files, or convoluted state logic; strive for the simplest, most direct, and idiomatic solution that solves the problem.
+- **MUST** treat comments as potential code smells and enforce self-documenting code. Flag redundant, over-verbose, conversational, or diary-style comments that explain *what* or *how* instead of a non-obvious *why*.
+- **MUST NOT** accept temporary shortcuts or parity as an excuse for fragile logic, security flaws, or poor design.
 - **MUST** critically audit the codebase for security flaws:
   - Raw user input rendering leading to XSS.
   - Manual, unparameterized query building leading to SQL Injection.

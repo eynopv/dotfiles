@@ -17,7 +17,7 @@ workspace_root=$(pwd)
 
 volumes=(
   "-v" "$workspace_root:$coder_home/workspace"
-  "-v" "$HOME/.gitconfig:$coder_home/.gitconfig"
+  "-v" "$HOME/.gitconfig:$coder_home/.gitconfig:ro"
   "-v" "$HOME/.agents:$coder_home/.agents"
   "-v" "$HOME/.cache/agent-docker:/tmp/.cache"
 )
@@ -42,7 +42,11 @@ if [[ -f "$abs_path/.git" ]] && grep -q "gitdir" "$abs_path/.git"; then
     "-e" "GIT_DIR=$coder_home/workspace/.bare/worktrees/$worktree_name"
     "-e" "GIT_COMMON_DIR=$coder_home/workspace/.bare"
     "-e" "GIT_WORK_TREE=$container_worktree"
-    "-e" "GIT_CONFIG_PARAMETERS='core.bare=false' 'safe.directory=*'"
+    "-e" "GIT_CONFIG_COUNT=2" \
+    "-e" "GIT_CONFIG_KEY_0=core.bare" \
+    "-e" "GIT_CONFIG_VALUE_0=false" \
+    "-e" "GIT_CONFIG_KEY_1=safe.directory" \
+    "-e" "GIT_CONFIG_VALUE_1=*"
   )
   workdir="$container_worktree"
 else
@@ -75,7 +79,7 @@ esac
 docker run --rm -it \
   -e HOST_UID="$(id -u)" \
   -e HOST_GID="$(id -g)" \
-  --network=host \
+  --net=host \
   --add-host=host.docker.internal:host-gateway \
   -w "$workdir" \
   "${envs[@]}" \

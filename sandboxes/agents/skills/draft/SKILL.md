@@ -8,6 +8,9 @@ description:
 ---
 
 - DO NOT implement the feature, only plan it.
+- MUST perform research first before taking any planning action.
+- MUST ask clarifying questions and identify what the user actually wants before writing any actual plan.
+- MUST NOT write any plan until research is complete and user requirements are confirmed.
 - MUST assess task complexity and select the correct Tier-specific template.
 - MUST strictly adhere to the structure of the chosen template file.
 - DO NOT omit any sections in the chosen template.
@@ -38,16 +41,19 @@ When listing files in the **Relevant Files** section of any template, you MUST:
 
 ## Step by step
 
-1. **Explore the codebase.** Do not write a generic plan.
+1. **Research the codebase first.** Do not write a generic plan or jump ahead.
    - List key directories and locate exact target source code files.
    - Read relevant schemas, models, manifests, and configurations.
    - Identify the main source files, frameworks, and dependencies.
-   - Look at existing tests to understand local mocking libraries, assertions, and conventions.
-2. **Ask user. Do not guess.**
-   - Ask clarifying questions if the requirement has ambiguities or open questions.
-   - Define clear requirements with the user before finalizing the plan.
+   - Review existing tests to understand local mocking libraries, assertions, and conventions.
+   - Establish technical grounding and constraints before forming any plan.
+2. **Ask clarifying questions and identify user intent.**
+   - MUST ask clarifying questions to identify what the user actually wants before writing any actual plan.
+   - Share relevant findings from the research phase to ground the discussion.
+   - Clarify scope, technical preferences, edge cases, and non-goals.
+   - Wait for the user's answers and confirm requirements before proceeding.
 3. **Determine the Complexity Tier.**
-   - Evaluate the scope, safety risks, and systems affected.
+   - Evaluate the confirmed scope, safety risks, and affected systems.
    - Categorize the task into **Tier 1 (Surgical)**, **Tier 2 (Medium)**, or **Tier 3 (Complex/Critical)**.
 4. **Map the requirement to reality.**
    - Note which files/modules will be affected, and which must remain unchanged.
@@ -55,7 +61,8 @@ When listing files in the **Relevant Files** section of any template, you MUST:
    - If querying columns in high-throughput or real-time paths (Tier 3), verify if database indices exist or need to be added.
    - **If Cross-Stack:** Always draft the API or GraphQL schema contract *first* as the bridge between front-end and back-end.
 5. **Write a concrete plan.**
-   - Based strictly on what you found in the codebase, not on assumptions.
-   - Use the appropriate Tier template from `/references/`.
+   - Write the plan only after requirements are clarified and confirmed by the user.
+   - Based strictly on what you found in the codebase and user confirmation, not assumptions.
+   - Use the appropriate Tier template from `./references/`.
 6. **Verify Template Compliance.**
    - Before presenting the plan to the user, re-read the selected template in `./references/` and ensure your draft matches every header and section.
