@@ -26,9 +26,3 @@
 - Add comments only when something is genuinely non-obvious
 - MUST extract complex or long chained conditional expressions in `if` statements into descriptive,
   intermediate boolean variables.
-
-## Testing
-
-- Write meaningful tests only
-- Do not test trivial or obvious things
-- Tests should reflect real use cases

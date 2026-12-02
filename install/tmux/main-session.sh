@@ -9,7 +9,11 @@ if ! tmux has-session -t "$tmux_session_name" 2>/dev/null; then
   tmux split-window -h -l 65% -t "$tmux_session_name:0"
   tmux split-window -v -t "$tmux_session_name:0.0"
 
-  tmux new-window -t "$tmux_session_name:7" -n "agent"
+  tmux new-window -t "$tmux_session_name:7" -n "agents"
+  tmux split-window -t "$tmux_session_name:7"
+  tmux split-window -t "$tmux_session_name:7"
+  tmux split-window -t "$tmux_session_name:7"
+  tmux select-layout -t "$tmux_session_name:7" tiled
 
   tmux new-window -t "$tmux_session_name:9" -n "notes" -c "$HOME/notes"
 

@@ -8,16 +8,7 @@ function gwn() {
   local branch_name=$1
   local main_branch=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null | sed 's@^origin/@@')
 
-  if [[ "$main_branch" == "HEAD" || -z "$main_branch" ]]; then
-    echo "origin/HEAD missing. Fetching..."
-    git remote set-head origin --auto
-    main_branch=$(git rev-parse --abbrev-ref origin/HEAD 2>/dev/null | sed 's@^origin/@@')
-  fi
-
-  if [[ -z "$main_branch" ]]; then
-    echo "Error: Could not determine remote HEAD branch."
-    return 1
-  fi
+  gwupdate
 
   git worktree add "$branch_name" -b "$branch_name" "origin/$main_branch"
 }
